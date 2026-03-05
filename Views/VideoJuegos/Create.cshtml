@@ -1,0 +1,42 @@
+﻿@model Appweb2.Models.VideoJuegos
+
+@{
+    ViewData["Title"] = "Crear Videojuego";
+}
+
+<h2>Crear Videojuego</h2>
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>Título</label>
+        <input asp-for="titulo" class="form-control" />
+        <span asp-validation-for="titulo"></span>
+    </div>
+
+    <div>
+        <label>Precio</label>
+        <input asp-for="precio" class="form-control" />
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <span asp-validation-for="precio"></span>
+    </div>
+
+    <div>
+        <label>Categoría</label>
+        <input asp-for="categoria" class="form-control" />
+        <span asp-validation-for="categoria"></span>
+    </div>
+
+    <div>
+        <label>Descripción</label>
+        <textarea asp-for="descripcion" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
